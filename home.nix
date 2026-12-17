@@ -75,6 +75,7 @@ in
           email = "kirilstrezikozin@gmail.com";
           signingkey = "D889348893CF6CFE";
           sshkey = "${config.home.homeDirectory}/.ssh/0_ed25519";
+		  gpgsign = true;
         };
 
         meduzzen = {
@@ -82,6 +83,14 @@ in
           email = "kiril.strezikozin@meduzzen.com";
           signingkey = "B98D52900CA954AB";
           sshkey = "${config.home.homeDirectory}/.ssh/meduzzen0_ed25519";
+		  gpgsign = true;
+        };
+
+        elixirr = {
+          name = "Kiril Strezikozin";
+          email = "kiril.strezikozin@elixirr.com";
+          signingkey = "B98D52900CA954AB";
+		  gpgsign = true;
         };
 
         infuse = {
@@ -89,6 +98,7 @@ in
           email = "k.strezikozin@infusevendors.com";
           signingkey = "2EAA1E19A057B049";
           sshkey = "${config.home.homeDirectory}/.ssh/infuse0_ed25519";
+		  gpgsign = true;
         };
       };
       alias = {
@@ -268,6 +278,19 @@ in
         region = "us-east-1";
         output = "yaml";
       };
+
+	  "sso-session slick" = {
+		sso_start_url = "https://slick.awsapps.com/start";
+		sso_region = "eu-west-2";
+		sso_registration_scopes = "sso:account:access";
+	  };
+
+	  "profile slickdev" = {
+		sso_session = "slick";
+		sso_account_id = "475538400675";
+		sso_role_name = "PowerUserAccess";
+		region = "eu-west-2";
+	  };
     };
   };
 
