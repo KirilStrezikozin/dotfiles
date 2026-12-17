@@ -24,11 +24,24 @@ fi
 # set the ID locally in each repo (eg in the repo's .git/config)
 git config user.name "$(git config user.${ID}.name)"
 git config user.email "$(git config user.${ID}.email)"
-git config user.signingkey "$(git config user.${ID}.signingkey)"
-git config user.sshkey "$(git config user.${ID}.sshkey)"
-git config core.sshCommand "ssh -i $(git config user.${ID}.sshkey) -o IdentitiesOnly=yes"
+
+KEY=$(git config "user.${ID}.signingkey")
+GPG=$(git config "user.${ID}.gpgsign")
+SSH=$(git config "user.${ID}.sshkey")
+
+# set or clear
+if [ -n "$KEY" ]; then git config user.signingkey "$KEY"; else git config --unset user.signingkey; fi
+if [ -n "$GPG" ]; then git config commit.gpgsign "$GPG"; else git config --unset commit.gpgsign; fi
+if [ -n "$SSH" ]; then
+    git config user.sshkey "$SSH"
+    git config core.sshCommand "ssh -i \"$SSH\" -o IdentitiesOnly=yes"
+else
+    git config --unset user.sshkey
+    git config --unset core.sshCommand
+fi
 
 echo "Name: $(git config user.name)"
 echo "Email: $(git config user.email)"
 echo "Signing key: $(git config user.signingkey)"
 echo "SSH key: $(git config user.sshkey)"
+echo "GPG signing: $(git config --type=bool --get commit.gpgsign)"
